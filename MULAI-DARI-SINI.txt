@@ -1,0 +1,40 @@
+CSAI
+====
+
+PENTING: ekstrak ZIP ini dulu, jangan jalankan dari dalam ZIP
+(CSS dan JavaScript tidak akan terhubung bila dibuka dari dalam ZIP).
+
+Tiga cara menjalankan (pilih salah satu):
+1. Windows, paling mudah: klik dua kali MULAI.bat
+   (aplikasi terbuka otomatis di browser).
+2. Manual dengan Python: buka terminal di folder ini, jalankan
+       python jalankan.py
+   Syarat Python 3.9+, tanpa pip install, tanpa internet.
+   Port kosong 8000-8020 dipilih otomatis; Ctrl+C untuk berhenti.
+3. Tanpa Python: buka Chrome/Edge kosong, SERET index.html ke jendela
+   browser lalu lepas (atau Ctrl+O, pilih index.html).
+   JANGAN klik dua kali index.html dari Explorer - Windows memblokir
+   HTML hasil unduhan; itu normal dan Windows Security tidak perlu
+   dimatikan.
+
+LOGIN & DATABASE:
+- Cara 1 dan 2 mengaktifkan backend Python + SQLite: ada login/daftar
+  akun dan data tersimpan di berkas data.db di folder ini.
+- Akun PERTAMA yang mendaftar otomatis menjadi admin. Tidak ada kata
+  sandi bawaan. Akun berikutnya adalah pengguna biasa.
+- Cadangan data: salin berkas data.db. Menghapus data.db mereset
+  semua akun dan data (data contoh awal muncul lagi).
+- Cara 3 (berkas) tetap bisa dipakai tanpa login, tetapi data hanya
+  tersimpan di browser dan tidak masuk database.
+- Backend ini lokal di satu komputer, belum hosting online
+  multi-perangkat dan belum pembayaran asli.
+
+PORTAL KLIEN AGENT AI:
+- Klien membuka portal lalu ngobrol dengan Nadia (Project Manager),
+  Bima (Data Analyst), dan Sinta (UI/UX Designer) seperti grup WhatsApp.
+- Semua info klien dari tanya-jawab chat, tanpa formulir. Setelah info
+  lengkap muncul flowchart web klien, rencana, statistik, dan mockup.
+- CEO: daftar akun PERTAMA lewat tombol CEO untuk menjadi admin dan
+  melihat proyek masuk. API key Gemini terbaca dari konfigurasi bersama.
+
+Tanpa internet.

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>csai</title>
+<meta name="description" content="Forum chat PT Prayoga: ngobrol dengan Nadia (Project Manager), Bima (Data Analyst), dan Sinta (UI/UX Designer) untuk memesan website/aplikasi dari jauh.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="phone">
+  <header class="topbar">
+    <img class="logo" src="assets/logo.svg" alt="Logo PT Prayoga">
+    <div class="topbar-text">
+      <h1>csai</h1>
+      <p id="presence">Nadia, Bima, Sinta • online</p>
+    </div>
+    <button id="btn-demo" class="top-btn" type="button" title="Lihat contoh percakapan">Contoh</button>
+    <button id="btn-reset" class="top-btn" type="button" title="Mulai percakapan baru">Baru</button>
+    <button id="btn-admin" class="top-btn" type="button" title="Mode CEO/Admin PT Prayoga">CEO</button>
+  </header>
+
+  <div class="progress-wrap" aria-label="Progres proyek">
+    <div class="progress-track"><div id="progress-bar"></div></div>
+    <span id="progress-label">Belum mulai</span>
+  </div>
+  <div id="ai-status" class="ai-status">Memeriksa mode agent…</div>
+
+  <!-- Panel CEO/Admin: satu-satunya tempat kolom isian selain kotak chat.
+       Klien tidak pernah mengisi formulir; semua info klien lewat chat. -->
+  <section id="admin-panel" class="admin-panel" hidden>
+    <div class="admin-head">
+      <h2>Mode CEO/Admin PT Prayoga</h2>
+      <button id="btn-admin-close" class="mini-btn ghost" type="button">Tutup</button>
+    </div>
+    <p class="admin-note">Khusus Adi Prayoga (CEO). Akun pertama yang mendaftar menjadi admin.
+      Daftar proyek masuk, detail brief, transkrip, dan status AI hanya terlihat setelah login admin.</p>
+    <div id="admin-auth">
+      <label>Username admin
+        <input id="admin-username" type="text" autocomplete="username" placeholder="cth. adi">
+      </label>
+      <label>Kata sandi
+        <input id="admin-password" type="password" autocomplete="current-password" placeholder="minimal 6 karakter">
+      </label>
+      <div class="admin-row">
+        <button id="btn-admin-login" class="mini-btn" type="button">Login</button>
+        <button id="btn-admin-register" class="mini-btn ghost" type="button">Daftar akun pertama</button>
+      </div>
+      <p id="admin-auth-msg" class="admin-msg"></p>
+    </div>
+    <div id="admin-main" hidden>
+      <div class="admin-row">
+        <span id="admin-who"></span>
+        <button id="btn-admin-refresh" class="mini-btn ghost" type="button">Muat ulang</button>
+        <button id="btn-admin-logout" class="mini-btn ghost" type="button">Logout</button>
+      </div>
+      <p id="admin-ai" class="admin-note"></p>
+      <h3>Profil &amp; pelatihan agent</h3>
+      <p class="admin-note">Nadia Prameswari (Project Manager): dilatih menggali brief, MoSCoW, jadwal realistis, risiko, dan flowchart; suhu AI 0,45 (akurat).<br>
+      Bima Aditya Nugraha (Data Analyst): dilatih statistik UMKM, kualitas data, dan insight yang dikaitkan ke fitur; suhu AI 0,35 (paling akurat).<br>
+      Sinta Maharani (UI/UX Designer): dilatih alur layar pendek, psikologi warna, mobile-first, dan aksesibilitas; suhu AI 0,65 (lebih kreatif).<br>
+      Ketiganya: memahami typo/slang, menjawab pesan terakhir pada kalimat pertama, memakai profil+transkrip+flowchart klien tanpa menanya ulang, memberi contoh dari usaha klien, satu langkah berikutnya, contoh jawaban emas + anti-pola jawaban generik, cek-diri sebelum mengirim, dan tidak pernah mengarang harga/janji — keputusan akhir tetap CEO Adi Prayoga. Otaknya provider AI di Pengaturan (Gemini dsb.); tanpa key, agent memakai template yang tetap relevan.</p>
+      <h3>Proyek masuk</h3>
+      <div id="admin-projects" class="admin-projects"></div>
+      <div id="admin-detail" class="admin-detail"></div>
+    </div>
+  </section>
+
+  <main id="chat" class="chat" aria-live="polite"></main>
+
+  <div id="chips" class="chips"></div>
+
+  <div class="composer">
+    <textarea id="input" rows="1" placeholder="Tulis pesan…" autocomplete="off" aria-label="Tulis pesan chat"></textarea>
+    <button id="btn-send" type="button" aria-label="Kirim pesan">➤</button>
+  </div>
+
+  <footer class="note" id="footer-note">
+    Semua info proyek dikumpulkan lewat tanya-jawab chat ini — tidak ada formulir untuk klien.
+    Harga tidak dikarang di sini; penawaran resmi &amp; pengiriman final menunggu persetujuan CEO PT Prayoga.
+  </footer>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>
